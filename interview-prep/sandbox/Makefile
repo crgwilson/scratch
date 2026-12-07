@@ -6,7 +6,7 @@ PYTEST := $(BIN)/python -m pytest
 
 grind75_file = g??_lc????_$(subst -,_,$1).py
 
-.PHONY: venv test test-grind75 test-asyncio-drills test-bst test-cloud-sync test-doubly-linked-list test-extended-lru-cache test-ip-address-iterator test-job-scheduler test-max-heap test-mini-sql test-rate-limiter test-refactoring-drill test-resumable-iterator test-singly-linked-list test-stdlib-drills test-time-kv reset reset-grind75 clean help
+.PHONY: venv test test-grind75 test-data-structures test-asyncio-drills test-bst test-cloud-sync test-doubly-linked-list test-extended-lru-cache test-ip-address-iterator test-job-scheduler test-max-heap test-mini-sql test-rate-limiter test-refactoring-drill test-resumable-iterator test-singly-linked-list test-stdlib-drills test-time-kv reset reset-grind75 reset-data-structures clean help
 
 venv: ## Bootstrap your venv
 	@if [ ! -x "$(BIN)/python" ]; then $(PYTHON) -m venv "$(VENV)"; fi
@@ -20,6 +20,12 @@ test-grind75: venv ## Run all Grind 75 tests
 
 test-grind75-%: venv ## Run one Grind 75 problem (for example: test-grind75-two-sum)
 	$(PYTEST) tests/grind75/*/test_$(call grind75_file,$*)
+
+test-data-structures: venv ## Run all data structure drills
+	$(PYTEST) tests/data_structures
+
+test-data-structures-%: venv ## Run one drill (for example: test-data-structures-hash-map)
+	$(PYTEST) tests/data_structures/test_$(subst -,_,$*).py
 
 test-singly-linked-list: venv ## Run singly linked list tests
 	$(PYTEST) tests/test_singly_linked_list.py
@@ -70,7 +76,7 @@ clean: ## Cleanup cache files such as pycache, pyc, etc
 	find . -type d \( -name "__pycache__" -o -name ".pytest_cache" \) -prune -exec rm -rf {} +
 	find . -type f \( -name "*.pyc" -o -name "*.pyo" \) -delete
 
-reset: reset-grind75 ## Restore all exercise stubs and legacy test templates
+reset: reset-grind75 reset-data-structures ## Restore all exercise stubs and legacy test templates
 	cp reset_templates/src/*.py src/
 	cp reset_templates/tests/*.py tests/
 
@@ -82,6 +88,12 @@ reset-grind75: ## Restore all Grind 75 stubs
 reset-grind75-%: ## Restore one Grind 75 stub (for example: reset-grind75-two-sum)
 	@set -- reset_templates/src/grind75/*/$(call grind75_file,$*); \
 	cp "$$1" "$${1#reset_templates/}"
+
+reset-data-structures: ## Restore all data structure stubs
+	cp reset_templates/src/data_structures/*.py src/data_structures/
+
+reset-data-structures-%: ## Restore one drill (for example: reset-data-structures-hash-map)
+	cp reset_templates/src/data_structures/$(subst -,_,$*).py src/data_structures/$(subst -,_,$*).py
 
 reset-%: ## Reset one exercise's source and test (for example: reset-stdlib-drills)
 	test -f reset_templates/src/$(subst -,_,$*).py

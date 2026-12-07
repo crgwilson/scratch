@@ -1,4 +1,19 @@
-# Grind 75
+# Interview coding sandbox
+
+## Data structure drills
+
+Implement the stubs in [src/data_structures](src/data_structures). Pick a singly linked list, doubly linked list, max heap, hash map, binary search tree, trie, or union-find.
+
+```sh
+make test-data-structures-doubly-linked-list
+make reset-data-structures-doubly-linked-list
+make test-data-structures
+make reset-data-structures
+```
+
+Run these from `interview-prep/sandbox`. Use the module name with hyphens for a single-drill target. `make test` includes both tracks, and `make reset` restores all stubs.
+
+## Grind 75
 
 [Default Grind 75 plan](https://www.techinterviewhandbook.org/grind75/).
 Stubs are in [src/grind75](src/grind75). In `g01_lc0001_two_sum.py`, `g01` is the Grind 75 position and `lc0001` is the LeetCode number.
@@ -13,7 +28,7 @@ Run these from `interview-prep/sandbox`. Replace `two-sum` with the problem's Le
 - `make reset-grind75` restores all 75 stubs.
 - `make help` lists the available targets.
 
-## Easy
+### Easy
 
 - 01 · [#1 Two Sum](https://leetcode.com/problems/two-sum/)
 - 02 · [#20 Valid Parentheses](https://leetcode.com/problems/valid-parentheses/)
@@ -40,7 +55,7 @@ Run these from `interview-prep/sandbox`. Replace `two-sum` with the problem's Le
 - 23 · [#104 Maximum Depth Of Binary Tree](https://leetcode.com/problems/maximum-depth-of-binary-tree/)
 - 24 · [#217 Contains Duplicate](https://leetcode.com/problems/contains-duplicate/)
 
-## Medium
+### Medium
 
 - 25 · [#53 Maximum Subarray](https://leetcode.com/problems/maximum-subarray/)
 - 26 · [#57 Insert Interval](https://leetcode.com/problems/insert-interval/)
@@ -85,7 +100,7 @@ Run these from `interview-prep/sandbox`. Replace `two-sum` with the problem's Le
 - 65 · [#146 LRU Cache](https://leetcode.com/problems/lru-cache/)
 - 66 · [#230 Kth Smallest Element In A BST](https://leetcode.com/problems/kth-smallest-element-in-a-bst/)
 
-## Hard
+### Hard
 
 - 67 · [#76 Minimum Window Substring](https://leetcode.com/problems/minimum-window-substring/)
 - 68 · [#297 Serialize And Deserialize Binary Tree](https://leetcode.com/problems/serialize-and-deserialize-binary-tree/)

@@ -1,0 +1,1 @@
+"""Standalone data structure exercises."""
