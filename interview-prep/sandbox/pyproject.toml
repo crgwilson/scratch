@@ -18,3 +18,4 @@ test = [
 addopts = "-ra"
 testpaths = ["tests"]
 pythonpath = ["src"]
+markers = ["performance: exercise a large or adversarial input under the local time limit"]
